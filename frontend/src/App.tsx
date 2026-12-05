@@ -69,6 +69,7 @@ function mapApiResponseToView(api: AnalyzeResponse): TriageResult {
 export function App() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const analyserSectionRef = useRef<HTMLElement | null>(null);
+  const resultSectionRef = useRef<HTMLDivElement | null>(null);
   const emergencySectionWrapRef = useRef<HTMLDivElement | null>(null);
 
   const [message, setMessage] = useState<string>("");
@@ -145,6 +146,12 @@ export function App() {
         message: redactedTrimmed,
       });
       setAnalysisResult(mapApiResponseToView(response));
+      window.requestAnimationFrame(() => {
+        resultSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
     } catch (err) {
       setAnalysisResult(null);
       if (err instanceof ApiClientError) {
@@ -252,18 +259,20 @@ export function App() {
               onDismissError={() => setError(null)}
             />
 
+            <div ref={resultSectionRef} className="scroll-mt-20">
+              {analysisResult && !loading && (
+                <TriageResultView
+                  result={analysisResult}
+                  onEscalateEmergency={() => openEmergencyGuidance("already_paid")}
+                />
+              )}
+            </div>
+
             <SampleMessages
               samples={SAMPLE_MESSAGES}
               selectedSampleId={selectedSampleId}
               onSelectSample={handleSelectSample}
             />
-
-            {analysisResult && !loading && (
-              <TriageResultView
-                result={analysisResult}
-                onEscalateEmergency={() => openEmergencyGuidance("already_paid")}
-              />
-            )}
           </div>
         </section>
 
