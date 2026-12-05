@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #172B45;
+  --color-surface-bg: #F7F8FA;
+  --color-surface-card: #FFFFFF;
+  --color-amber-warn: #E8A23A;
+  --color-danger-red: #D9534F;
+  --color-success-teal: #27866F;
+  --color-text-secondary: #697586;
+}
+
+@layer base {
+  html {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #F7F8FA;
+    color: #172B45;
+  }
+
+  :focus-visible {
+    outline: 2px solid #172B45;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSlide 220ms ease-out forwards;
+}
